@@ -1,0 +1,4 @@
+nicegui
+nicegui[highcharts]
+pandas
+rdkit
