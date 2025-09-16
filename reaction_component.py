@@ -31,9 +31,9 @@ class reaction_viewer():
 
         with ui.card().style(f'width: {self.width}px; height: {400}'):
             with ui.row():
-                self.text_reagents = ui.textarea('Реагенты (SMILES)').style(f'width: {self.width//4}px; height: {400}')
-                self.text_products = ui.textarea('Продукты (SMILES)').style(f'width: {self.width//4}px; height: {400}')
-                self.text_description = ui.textarea('Описание').style(f'width: {self.width//3}px; height: {400}')
+                self.text_reagents = ui.textarea('Реагенты (SMILES)').style(f'width: {self.width//4}px; height: {300}px')
+                self.text_products = ui.textarea('Продукты (SMILES)').style(f'width: {self.width//4}px; height: {300}px')
+                self.text_description = ui.textarea('Описание').style(f'width: {self.width//3}px; height: {300}px; font-size: 20px;')
                 ui.button('Показать', on_click=self.on_show_reaction)
 
 
@@ -49,6 +49,8 @@ class reaction_viewer():
         self.reagents = d['reagents']
         self.products = d['products']
         self.reaction = d['reaction']
+        self.text_reagents.value = '\n'.join(self.reagents)
+        self.text_products.value = '\n'.join(self.products)
         self.text_description.value = d['description']
         self.on_show_reaction()
 
